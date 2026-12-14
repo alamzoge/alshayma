@@ -1,0 +1,2678 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>بردية الملكة - رحلة في معبد الأسرار</title>
+    <meta
+      name="description"
+      content="مغامرة موبايل تفاعلية من 12 بوابة بأسلوب البرديات المصرية القديمة"
+    />
+    <meta property="og:title" content="بردية الملكة - رحلة في معبد الأسرار" />
+    <meta
+      property="og:description"
+      content="مغامرة موبايل تفاعلية من 12 بوابة بأسلوب البرديات المصرية القديمة"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F4EBD9" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --papyrus: #F4EBD9;
+        --papyrus-deep: #EAE0C8;
+        --papyrus-card: #FAF4E6;
+        --gold: #C5A059;
+        --gold-dark: #9B7835;
+        --gold-light: #E6CE97;
+        --lapis: #1B365D;
+        --lapis-deep: #122542;
+        --lapis-soft: rgba(27, 54, 93, 0.08);
+        --charcoal: #2C241B;
+        --ink-muted: #5C4E3E;
+        --emerald: #1E6B52;
+        --emerald-soft: rgba(30, 107, 82, 0.12);
+        --crimson: #A8382B;
+        --crimson-soft: rgba(168, 56, 43, 0.12);
+        --border-gold: rgba(197, 160, 89, 0.45);
+        --shadow-warm: 0 10px 28px rgba(44, 36, 27, 0.12);
+        --radius-card: 18px;
+        --radius-btn: 14px;
+        --font-body: 'Cairo', 'Tahoma', 'Segoe UI', sans-serif;
+        --font-display: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        font-family: var(--font-body);
+        color: var(--charcoal);
+        background-color: #E7DCC6;
+        background-image:
+          radial-gradient(circle at 20% 15%, rgba(197, 160, 89, 0.18), transparent 45%),
+          radial-gradient(circle at 80% 85%, rgba(27, 54, 93, 0.12), transparent 50%),
+          repeating-linear-gradient(
+            45deg,
+            rgba(197, 160, 89, 0.04) 0px,
+            rgba(197, 160, 89, 0.04) 2px,
+            transparent 2px,
+            transparent 16px
+          );
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Mobile-first full frame, centered cleanly on desktop */
+      .app-viewport {
+        min-height: 100dvh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+
+      .scroll-frame {
+        position: relative;
+        width: 100%;
+        max-width: 430px;
+        min-height: 100dvh;
+        background-color: var(--papyrus);
+        background-image:
+          radial-gradient(ellipse at 50% 0%, rgba(255, 252, 245, 0.55) 0%, transparent 65%),
+          radial-gradient(ellipse at 50% 100%, rgba(197, 160, 89, 0.18) 0%, transparent 65%),
+          repeating-linear-gradient(
+            0deg,
+            rgba(155, 120, 53, 0.025) 0px,
+            rgba(155, 120, 53, 0.025) 1px,
+            transparent 1px,
+            transparent 9px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(155, 120, 53, 0.02) 0px,
+            rgba(155, 120, 53, 0.02) 1px,
+            transparent 1px,
+            transparent 13px
+          );
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      @media (min-width: 500px) {
+        .app-viewport {
+          padding: 20px 16px;
+          align-items: center;
+        }
+        .scroll-frame {
+          min-height: min(840px, calc(100dvh - 40px));
+          border-radius: 24px;
+          border: 2px solid var(--gold);
+          box-shadow:
+            0 24px 60px rgba(27, 54, 93, 0.22),
+            0 0 0 6px rgba(197, 160, 89, 0.18);
+        }
+      }
+
+      /* Ornamental inner hairline frame */
+      .scroll-frame::before {
+        content: '';
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(197, 160, 89, 0.35);
+        border-radius: 16px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Compact Mobile HUD Header (< 15% viewport height) */
+      .hud-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px 10px;
+        background: rgba(244, 235, 217, 0.94);
+        border-bottom: 1px solid var(--border-gold);
+      }
+
+      body[data-state="playing"] .hud-header {
+        display: flex;
+      }
+
+      .hud-stage-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--lapis);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 28px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-track {
+        position: relative;
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(27, 54, 93, 0.14);
+        border: 1px solid rgba(197, 160, 89, 0.55);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 8.33%;
+        background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+        border-radius: 999px;
+        transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .scarab-marker {
+        position: absolute;
+        top: 50%;
+        right: 8.33%;
+        transform: translate(50%, -50%);
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        filter: drop-shadow(0 2px 4px rgba(27, 54, 93, 0.25));
+      }
+
+      .sound-btn {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border-gold);
+        background: var(--papyrus-card);
+        color: var(--lapis);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        touch-action: manipulation;
+        flex-shrink: 0;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+      }
+
+      .sound-btn:active {
+        transform: scale(0.94);
+      }
+
+      /* Main Content Area */
+      .stage-main {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 18px 20px 24px;
+        gap: 14px;
+      }
+
+      .screen-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Typography */
+      .display-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 6vw, 2.15rem);
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--lapis);
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      .stage-prompt {
+        font-family: var(--font-body);
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.55;
+        color: var(--charcoal);
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      .stage-kicker {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--gold-dark);
+        letter-spacing: 0.01em;
+        margin: 0 0 4px;
+      }
+
+      .subtitle-copy {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--ink-muted);
+        margin: 0;
+      }
+
+      /* Buttons (Minimum 48px touch target, touch-action: manipulation) */
+      button {
+        font-family: var(--font-body);
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      button:focus-visible {
+        outline: 3px solid var(--lapis);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 20px;
+        border-radius: var(--radius-btn);
+        border: 2px solid var(--gold);
+        background-color: var(--lapis);
+        color: var(--papyrus);
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px rgba(27, 54, 93, 0.22);
+        transition: transform 0.14s ease, background-color 0.14s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--lapis-deep);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.97);
+      }
+
+      .btn-secondary {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: var(--radius-btn);
+        border: 1.5px solid var(--gold);
+        background-color: var(--papyrus-card);
+        color: var(--lapis);
+        font-size: 0.98rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 0.14s ease, background-color 0.14s ease;
+      }
+
+      .btn-secondary:active {
+        transform: scale(0.97);
+      }
+
+      .choice-btn {
+        width: 100%;
+        min-height: 54px;
+        padding: 12px 16px;
+        border-radius: var(--radius-btn);
+        border: 1.5px solid var(--border-gold);
+        background-color: var(--papyrus-card);
+        color: var(--charcoal);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        box-shadow: 0 3px 10px rgba(44, 36, 27, 0.06);
+        transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+      }
+
+      .choice-btn:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .choice-btn.is-collected,
+      .choice-btn.is-correct {
+        background-color: var(--emerald-soft);
+        border-color: var(--emerald);
+        color: var(--emerald);
+      }
+
+      .choice-btn.is-wrong {
+        background-color: var(--crimson-soft);
+        border-color: var(--crimson);
+        color: var(--crimson);
+      }
+
+      /* Feedback Banner / Toast */
+      .feedback-banner {
+        min-height: 48px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 0.94rem;
+        font-weight: 700;
+        line-height: 1.5;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+      }
+
+      .feedback-banner.is-visible {
+        display: flex;
+        animation: fadeSlideIn 0.2s ease;
+      }
+
+      .feedback-banner.is-info {
+        background: var(--lapis-soft);
+        border: 1px solid rgba(27, 54, 93, 0.25);
+        color: var(--lapis);
+      }
+
+      .feedback-banner.is-success {
+        background: var(--emerald-soft);
+        border: 1px solid rgba(30, 107, 82, 0.35);
+        color: var(--emerald);
+      }
+
+      .feedback-banner.is-warn {
+        background: var(--crimson-soft);
+        border: 1px solid rgba(168, 56, 43, 0.35);
+        color: var(--crimson);
+      }
+
+      .thumb-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+
+      /* Intro Screen */
+      .intro-hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 18px;
+        padding: 16px 6px;
+      }
+
+      .cartouche-emblem {
+        width: 128px;
+        height: 128px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .papyrus-divider {
+        width: 100%;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.85;
+      }
+
+      /* Stage 1: Canopic Jar */
+      .jar-stage-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        border-radius: var(--radius-card);
+        background: rgba(250, 244, 230, 0.7);
+        border: 1px solid var(--border-gold);
+      }
+
+      .jar-svg {
+        width: 108px;
+        height: 124px;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .jar-svg.bump {
+        transform: scale(1.08);
+      }
+
+      .jar-svg.shake {
+        animation: gentleShake 0.32s ease;
+      }
+
+      .jar-count {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--lapis);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .options-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      /* Stage 2: Scratch Canvas */
+      .scratch-container {
+        position: relative;
+        width: 100%;
+        height: 210px;
+        border-radius: var(--radius-card);
+        border: 2px solid var(--gold);
+        overflow: hidden;
+        background: linear-gradient(135deg, #FAF4E6 0%, #EFE2C6 100%);
+        box-shadow: inset 0 2px 12px rgba(44, 36, 27, 0.1);
+      }
+
+      .scratch-secret {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        gap: 10px;
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: none;
+      }
+
+      .scratch-secret-text {
+        font-family: var(--font-display);
+        font-size: 1.42rem;
+        font-weight: 700;
+        line-height: 1.65;
+        color: var(--lapis);
+        margin: 0;
+      }
+
+      .scratch-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: crosshair;
+        transition: opacity 0.4s ease;
+      }
+
+      .scratch-canvas.revealed {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .scratch-meter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Stage 3: Dodging Play Box */
+      .dodge-arena {
+        position: relative;
+        width: 100%;
+        height: 230px;
+        border-radius: var(--radius-card);
+        border: 1.5px dashed var(--gold);
+        background: rgba(250, 244, 230, 0.75);
+        overflow: hidden;
+        padding: 12px;
+      }
+
+      .dodge-safe-btn {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        width: calc(50% - 22px);
+        min-width: 142px;
+        min-height: 52px;
+        padding: 10px 12px;
+        border-radius: var(--radius-btn);
+        border: 2px solid var(--gold);
+        background: var(--lapis);
+        color: var(--papyrus);
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        z-index: 3;
+        box-shadow: 0 5px 14px rgba(27, 54, 93, 0.2);
+      }
+
+      .dodge-run-btn {
+        position: absolute;
+        top: 18px;
+        left: 16px;
+        min-width: 152px;
+        min-height: 50px;
+        padding: 10px 14px;
+        border-radius: var(--radius-btn);
+        border: 1.5px solid var(--gold);
+        background: var(--papyrus-card);
+        color: var(--charcoal);
+        font-size: 0.94rem;
+        font-weight: 700;
+        cursor: pointer;
+        z-index: 4;
+        box-shadow: 0 4px 12px rgba(44, 36, 27, 0.12);
+        transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+        white-space: nowrap;
+      }
+
+      /* Stage 4: Timing Bar */
+      .timing-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 16px;
+        border-radius: var(--radius-card);
+        background: var(--papyrus-card);
+        border: 1px solid var(--border-gold);
+      }
+
+      .timing-track {
+        position: relative;
+        width: 100%;
+        height: 44px;
+        border-radius: 12px;
+        background: #E7DCC6;
+        border: 2px solid var(--lapis);
+        overflow: hidden;
+      }
+
+      .timing-zone {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 35%;
+        width: 30%;
+        background: linear-gradient(180deg, #E7CE93 0%, var(--gold) 50%, #9B7835 100%);
+        border-left: 2px solid var(--lapis);
+        border-right: 2px solid var(--lapis);
+      }
+
+      .timing-needle {
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 0%;
+        width: 10px;
+        transform: translateX(-50%);
+        border-radius: 6px;
+        background: var(--lapis);
+        box-shadow: 0 0 0 2px var(--papyrus);
+      }
+
+      /* Stage 5: Memory 2x3 Grid */
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .memory-card {
+        position: relative;
+        min-height: 92px;
+        border-radius: 14px;
+        border: 1.5px solid var(--gold);
+        background: var(--lapis);
+        color: var(--papyrus);
+        cursor: pointer;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.4;
+        box-shadow: 0 4px 12px rgba(27, 54, 93, 0.16);
+        transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .memory-card:active:not(:disabled) {
+        transform: scale(0.96);
+      }
+
+      .memory-card.is-flipped {
+        background: var(--papyrus-card);
+        color: var(--charcoal);
+        border-color: var(--lapis);
+      }
+
+      .memory-card.is-matched {
+        background: var(--emerald-soft);
+        color: var(--emerald);
+        border-color: var(--emerald);
+        cursor: default;
+      }
+
+      /* Stage 6: Word Scramble */
+      .word-slots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px;
+        border-radius: var(--radius-card);
+        background: var(--papyrus-card);
+        border: 1px solid var(--border-gold);
+      }
+
+      .letter-slot {
+        width: 56px;
+        height: 58px;
+        border-radius: 12px;
+        border: 2px dashed var(--gold-dark);
+        background: var(--papyrus);
+        color: var(--lapis);
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .letter-slot.filled {
+        border-style: solid;
+        border-color: var(--lapis);
+        background: #FFF9EC;
+      }
+
+      .letter-bank {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .letter-tile {
+        min-height: 58px;
+        border-radius: 14px;
+        border: 2px solid var(--gold);
+        background: var(--lapis);
+        color: var(--papyrus);
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.14s ease, opacity 0.16s ease;
+      }
+
+      .letter-tile:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+
+      /* Stage 7: Hieroglyph Cipher */
+      .cipher-cartouche {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 8px;
+        padding: 14px 10px;
+        border-radius: 999px;
+        border: 2.5px solid var(--gold-dark);
+        background: linear-gradient(180deg, #FDF8EC 0%, #EFE2C5 100%);
+        box-shadow: inset 0 2px 8px rgba(44, 36, 27, 0.08);
+      }
+
+      .cipher-symbol-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .cipher-key-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 10px;
+        border-radius: 14px;
+        background: rgba(27, 54, 93, 0.06);
+        border: 1px solid var(--border-gold);
+      }
+
+      .cipher-key-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--lapis);
+      }
+
+      .cipher-sentence-bar {
+        min-height: 54px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--papyrus-card);
+        border: 1.5px solid var(--gold);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--lapis);
+      }
+
+      .cipher-word-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      /* Stage 9: Torches */
+      .torches-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .torch-btn {
+        min-height: 112px;
+        padding: 12px 10px;
+        border-radius: 16px;
+        border: 1.5px solid var(--border-gold);
+        background: var(--papyrus-card);
+        color: var(--charcoal);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .torch-btn.is-lit {
+        background: linear-gradient(180deg, #FFF5DB 0%, #F4DFB0 100%);
+        border-color: var(--gold-dark);
+        color: var(--lapis);
+        box-shadow: 0 6px 18px rgba(197, 160, 89, 0.35);
+      }
+
+      .torch-flame {
+        opacity: 0.25;
+        transform: scale(0.82);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .torch-btn.is-lit .torch-flame {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+
+      /* Stage 10: Hold Amulet */
+      .amulet-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 12px 0;
+      }
+
+      .amulet-ring-wrap {
+        position: relative;
+        width: 176px;
+        height: 176px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .amulet-progress-svg {
+        position: absolute;
+        inset: 0;
+        width: 176px;
+        height: 176px;
+        transform: rotate(-90deg);
+        pointer-events: none;
+      }
+
+      .amulet-hold-btn {
+        width: 138px;
+        height: 138px;
+        border-radius: 50%;
+        border: 3px solid var(--gold);
+        background: radial-gradient(circle at 35% 30%, #264A7E 0%, var(--lapis) 75%);
+        color: var(--papyrus);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        cursor: pointer;
+        touch-action: none;
+        box-shadow: 0 10px 24px rgba(27, 54, 93, 0.28);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .amulet-hold-btn.is-charging {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 8px rgba(197, 160, 89, 0.28);
+      }
+
+      .amulet-hold-btn.is-complete {
+        background: radial-gradient(circle at 35% 30%, #298667 0%, var(--emerald) 75%);
+        border-color: var(--gold-light);
+      }
+
+      .amulet-pct {
+        font-size: 1.05rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Stage 11: Scale of Ma'at */
+      .scale-stage-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        border-radius: var(--radius-card);
+        background: var(--papyrus-card);
+        border: 1px solid var(--border-gold);
+      }
+
+      .scale-beam-group {
+        transform-origin: 150px 58px;
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Stage 12 & Finale */
+      .seal-emblem-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 12px;
+        gap: 12px;
+      }
+
+      .finale-scroll {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 14px;
+        border-radius: 20px;
+        border: 2px solid var(--gold);
+        background: linear-gradient(180deg, #FFF9EC 0%, #F4EBD9 55%, #EFE1C3 100%);
+        box-shadow: var(--shadow-warm);
+      }
+
+      .amulet-card-btn {
+        width: 100%;
+        min-height: 58px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1.5px solid var(--gold);
+        background: var(--papyrus-card);
+        color: var(--lapis);
+        text-align: right;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: background-color 0.2s ease, transform 0.14s ease;
+      }
+
+      .amulet-card-btn:active {
+        transform: scale(0.985);
+      }
+
+      .amulet-card-btn[aria-expanded="true"] {
+        background: #FFFDF7;
+        border-color: var(--lapis);
+      }
+
+      .amulet-card-header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .amulet-card-hint {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--gold-dark);
+      }
+
+      .amulet-card-body {
+        display: none;
+        font-size: 0.96rem;
+        font-weight: 600;
+        line-height: 1.75;
+        color: var(--charcoal);
+        padding-top: 8px;
+        border-top: 1px solid rgba(197, 160, 89, 0.35);
+      }
+
+      .amulet-card-btn[aria-expanded="true"] .amulet-card-body {
+        display: block;
+        animation: fadeSlideIn 0.25s ease;
+      }
+
+      @keyframes gentleShake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        50% { transform: translateX(6px); }
+        75% { transform: translateX(-4px); }
+      }
+
+      .shake-anim {
+        animation: gentleShake 0.32s ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-state="intro" data-stage="0">
+    <div class="app-viewport">
+      <div class="scroll-frame" id="scroll-frame">
+        <!-- Compact Top Progress Header -->
+        <header class="hud-header" id="hud-header">
+          <div class="hud-stage-label" id="hud-stage-label">
+            البوابة <span id="hud-stage-num">1</span> من 12
+          </div>
+          <div class="progress-track-wrap" aria-hidden="true">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="scarab-marker" id="scarab-marker">
+              <svg viewBox="0 0 32 32" width="24" height="24">
+                <ellipse cx="16" cy="17" rx="8" ry="10" fill="#C5A059" stroke="#1B365D" stroke-width="1.8" />
+                <path d="M16 7 V27 M10 13 Q16 15 22 13" stroke="#1B365D" stroke-width="1.4" fill="none" />
+                <circle cx="16" cy="7" r="3.5" fill="#1B365D" />
+                <path d="M8 12 L4 9 M8 17 L3 17 M8 22 L4 25 M24 12 L28 9 M24 17 L29 17 M24 22 L28 25" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="sound-btn"
+            id="sound-toggle"
+            aria-label="كتم أو تشغيل الصوت"
+            aria-pressed="false"
+          >
+            <svg id="sound-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="sound-icon-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+        </header>
+
+        <!-- Dynamic Stage Container -->
+        <main class="stage-main" id="stage-container" aria-live="polite"></main>
+      </div>
+    </div>
+
+    <script>
+      (function (global) {
+        'use strict';
+
+        // ============================================================
+        // 1. PURE DETERMINISTIC LOGIC (Exposed for verification tests)
+        // ============================================================
+        var STAGE1_ITEMS = [
+          { id: 'lentil', label: 'شوربة عدس باللمون 🍋', correct: true },
+          { id: 'kunafa', label: 'كنافة وسوداني مملح 🥜', correct: true },
+          { id: 'cake', label: 'كيكة ماما 🍰', correct: true },
+          { id: 'smoke', label: 'سجاير ودخان 🚭', correct: false }
+        ];
+
+        function evalStage1Pick(itemId, collectedIds) {
+          var item = null;
+          for (var i = 0; i < STAGE1_ITEMS.length; i++) {
+            if (STAGE1_ITEMS[i].id === itemId) {
+              item = STAGE1_ITEMS[i];
+              break;
+            }
+          }
+          if (!item) {
+            return { ok: false, alreadyCollected: false, completed: false, collectedIds: collectedIds.slice(), message: '' };
+          }
+          if (!item.correct) {
+            return {
+              ok: false,
+              alreadyCollected: false,
+              completed: false,
+              collectedIds: collectedIds.slice(),
+              message: 'لا طبعاً دي بتخنق الملكة!'
+            };
+          }
+          if (collectedIds.indexOf(itemId) !== -1) {
+            return {
+              ok: true,
+              alreadyCollected: true,
+              completed: collectedIds.length >= 3,
+              collectedIds: collectedIds.slice(),
+              message: 'المكون ده نزل جوه الإناء خلاص!'
+            };
+          }
+          var next = collectedIds.concat([itemId]);
+          var done = next.length >= 3;
+          return {
+            ok: true,
+            alreadyCollected: false,
+            completed: done,
+            collectedIds: next,
+            message: done
+              ? 'ترياق تعديل المزاج اكتمل بنجاح جوه الإناء الذهبي! ✨'
+              : 'ممتاز! باقي ' + (3 - next.length) + ' مكونات للملكة.'
+          };
+        }
+
+        function computeScratchRatio(alphaChannelData, totalPixels, step) {
+          var s = step || 4;
+          var sampled = 0;
+          var cleared = 0;
+          for (var i = 0; i < totalPixels; i += s) {
+            sampled++;
+            if (alphaChannelData[i * 4 + 3] < 90) {
+              cleared++;
+            }
+          }
+          return sampled === 0 ? 0 : cleared / sampled;
+        }
+
+        function rectsOverlap(a, b, margin) {
+          var m = margin || 0;
+          return !(
+            a.x + a.w + m <= b.x ||
+            a.x >= b.x + b.w + m ||
+            a.y + a.h + m <= b.y ||
+            a.y >= b.y + b.h + m
+          );
+        }
+
+        function computeSafeDodgePos(boxW, boxH, dodgeW, dodgeH, safeRect, currentPos, randFn) {
+          var r = randFn || Math.random;
+          var pad = 10;
+          var maxX = Math.max(pad, boxW - dodgeW - pad);
+          var maxY = Math.max(pad, boxH - dodgeH - pad);
+          var best = null;
+          var bestDist = -1;
+
+          for (var attempt = 0; attempt < 60; attempt++) {
+            var cx = pad + r() * (maxX - pad);
+            var cy = pad + r() * (maxY - pad);
+            var candidate = { x: cx, y: cy, w: dodgeW, h: dodgeH };
+            if (!rectsOverlap(candidate, safeRect, 14)) {
+              var dx = cx - currentPos.x;
+              var dy = cy - currentPos.y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist >= 55) {
+                return { x: Math.round(cx), y: Math.round(cy) };
+              }
+              if (dist > bestDist) {
+                bestDist = dist;
+                best = { x: Math.round(cx), y: Math.round(cy) };
+              }
+            }
+          }
+
+          if (best) return best;
+
+          // Deterministic fallback grid scan guaranteeing non-overlap
+          for (var gy = pad; gy <= maxY; gy += 8) {
+            for (var gx = pad; gx <= maxX; gx += 8) {
+              var gridCand = { x: gx, y: gy, w: dodgeW, h: dodgeH };
+              if (!rectsOverlap(gridCand, safeRect, 10)) {
+                return { x: gx, y: gy };
+              }
+            }
+          }
+          return { x: pad, y: pad };
+        }
+
+        function evalTimingStop(posPercent, zoneMin, zoneMax) {
+          var min = zoneMin !== undefined ? zoneMin : 35;
+          var max = zoneMax !== undefined ? zoneMax : 65;
+          var hit = posPercent >= min && posPercent <= max;
+          return {
+            hit: hit,
+            message: hit
+              ? 'تركيز ملكي! البوابة اتفتحت ✨'
+              : 'متخافيش مش هنحدف الريموت في الحيطة 😂 جربي تاني!'
+          };
+        }
+
+        var MEMORY_PAIRS = [
+          { pairId: 'brush', text: 'الفرشاة 🖌️' },
+          { pairId: 'brush', text: '2000 سنة ⏳' },
+          { pairId: 'days', text: '70 يوم 🏺' },
+          { pairId: 'days', text: 'الخلود ✨' },
+          { pairId: 'knight', text: 'الفارس ⚔️' },
+          { pairId: 'knight', text: 'الملكة 👑' }
+        ];
+
+        function checkMemoryPair(cardA, cardB) {
+          return Boolean(cardA && cardB && cardA.uid !== cardB.uid && cardA.pairId === cardB.pairId);
+        }
+
+        function evalWordScramble(letters) {
+          var word = letters.join('');
+          return {
+            complete: letters.length === 4,
+            valid: word === 'اتلم',
+            word: word
+          };
+        }
+
+        var CIPHER_EXPECTED = ['القلب', 'بس اللي', 'بيتساب 💛'];
+
+        function evalCipherStep(selectedTokens, nextToken) {
+          var idx = selectedTokens.length;
+          if (idx >= CIPHER_EXPECTED.length) {
+            return { ok: false, completed: true, nextSelected: selectedTokens.slice() };
+          }
+          var isMatch = nextToken === CIPHER_EXPECTED[idx];
+          if (!isMatch) {
+            return { ok: false, completed: false, nextSelected: selectedTokens.slice() };
+          }
+          var nextSelected = selectedTokens.concat([nextToken]);
+          return {
+            ok: true,
+            completed: nextSelected.length === CIPHER_EXPECTED.length,
+            nextSelected: nextSelected
+          };
+        }
+
+        var TORCH_ORDER = ['hook', 'heart', 'natron', 'linen'];
+
+        function evalTorchStep(litIds, tappedId) {
+          if (litIds.indexOf(tappedId) !== -1) {
+            return { ok: true, alreadyLit: true, completed: litIds.length === TORCH_ORDER.length, nextLit: litIds.slice() };
+          }
+          var expected = TORCH_ORDER[litIds.length];
+          if (tappedId !== expected) {
+            return { ok: false, alreadyLit: false, completed: false, nextLit: [] };
+          }
+          var nextLit = litIds.concat([tappedId]);
+          return {
+            ok: true,
+            alreadyLit: false,
+            completed: nextLit.length === TORCH_ORDER.length,
+            nextLit: nextLit
+          };
+        }
+
+        var QueenScrollLogic = {
+          STAGE1_ITEMS: STAGE1_ITEMS,
+          evalStage1Pick: evalStage1Pick,
+          computeScratchRatio: computeScratchRatio,
+          rectsOverlap: rectsOverlap,
+          computeSafeDodgePos: computeSafeDodgePos,
+          evalTimingStop: evalTimingStop,
+          MEMORY_PAIRS: MEMORY_PAIRS,
+          checkMemoryPair: checkMemoryPair,
+          evalWordScramble: evalWordScramble,
+          CIPHER_EXPECTED: CIPHER_EXPECTED,
+          evalCipherStep: evalCipherStep,
+          TORCH_ORDER: TORCH_ORDER,
+          evalTorchStep: evalTorchStep
+        };
+
+        global.QueenScrollLogic = QueenScrollLogic;
+
+        // If running inside Node unit tests without DOM, stop here cleanly
+        if (typeof document === 'undefined') {
+          return;
+        }
+
+        // ============================================================
+        // 2. WEB AUDIO API SYNTHESIZER (Zero external audio files)
+        // ============================================================
+        var AudioEngine = {
+          ctx: null,
+          muted: false,
+          ensure: function () {
+            if (this.muted) return null;
+            if (!this.ctx) {
+              var Ctx = window.AudioContext || window.webkitAudioContext;
+              if (Ctx) {
+                try {
+                  this.ctx = new Ctx();
+                } catch (e) {
+                  return null;
+                }
+              }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(function () {});
+            }
+            return this.ctx;
+          },
+          tone: function (freq, duration, type, volume, delay) {
+            var ctx = this.ensure();
+            if (!ctx) return;
+            var now = ctx.currentTime + (delay || 0);
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume || 0.1, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          },
+          tap: function () {
+            this.tone(420, 0.07, 'triangle', 0.07, 0);
+          },
+          collect: function () {
+            this.tone(523.25, 0.14, 'sine', 0.09, 0);
+            this.tone(659.25, 0.18, 'sine', 0.09, 0.07);
+          },
+          error: function () {
+            this.tone(210, 0.14, 'triangle', 0.08, 0);
+            this.tone(175, 0.18, 'triangle', 0.07, 0.09);
+          },
+          success: function () {
+            this.tone(523.25, 0.16, 'triangle', 0.09, 0);
+            this.tone(659.25, 0.16, 'triangle', 0.09, 0.08);
+            this.tone(783.99, 0.28, 'sine', 0.1, 0.16);
+          },
+          finale: function () {
+            var notes = [440, 554.37, 659.25, 880, 1108.73];
+            for (var i = 0; i < notes.length; i++) {
+              this.tone(notes[i], 0.36, 'sine', 0.08, i * 0.09);
+            }
+          }
+        };
+
+        // ============================================================
+        // 3. APP STATE & HELPERS
+        // ============================================================
+        var state = {
+          screen: 'intro', // 'intro' | 'playing' | 'finale'
+          stage: 1, // 1..12
+          activeCleanup: null
+        };
+
+        var container = document.getElementById('stage-container');
+        var hudStageNum = document.getElementById('hud-stage-num');
+        var progressFill = document.getElementById('progress-fill');
+        var scarabMarker = document.getElementById('scarab-marker');
+        var soundToggle = document.getElementById('sound-toggle');
+        var soundOnIcon = document.getElementById('sound-icon-on');
+        var soundOffIcon = document.getElementById('sound-icon-off');
+
+        soundToggle.addEventListener('click', function () {
+          AudioEngine.muted = !AudioEngine.muted;
+          soundToggle.setAttribute('aria-pressed', AudioEngine.muted ? 'true' : 'false');
+          soundOnIcon.style.display = AudioEngine.muted ? 'none' : 'block';
+          soundOffIcon.style.display = AudioEngine.muted ? 'block' : 'none';
+          if (!AudioEngine.muted) AudioEngine.tap();
+        });
+
+        function updateHUD() {
+          document.body.dataset.state = state.screen;
+          document.body.dataset.stage = state.screen === 'playing' ? String(state.stage) : '0';
+          if (state.screen === 'playing') {
+            var pct = Math.min(100, Math.max(8.33, (state.stage / 12) * 100));
+            hudStageNum.textContent = String(state.stage);
+            progressFill.style.width = pct.toFixed(2) + '%';
+            scarabMarker.style.right = pct.toFixed(2) + '%';
+          }
+        }
+
+        function setScreen(screen, stageNum) {
+          if (typeof state.activeCleanup === 'function') {
+            state.activeCleanup();
+            state.activeCleanup = null;
+          }
+          state.screen = screen;
+          if (stageNum !== undefined) state.stage = stageNum;
+          updateHUD();
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        function nextStage() {
+          AudioEngine.tap();
+          if (state.stage < 12) {
+            setScreen('playing', state.stage + 1);
+          } else {
+            AudioEngine.finale();
+            setScreen('finale');
+          }
+        }
+
+        function shuffleArray(arr) {
+          var copy = arr.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        function showFeedback(el, text, kind) {
+          el.textContent = text;
+          el.className = 'feedback-banner is-visible is-' + (kind || 'info');
+        }
+
+        function clearFeedback(el) {
+          el.textContent = '';
+          el.className = 'feedback-banner';
+        }
+
+        // ============================================================
+        // 4. SCREEN RENDERERS
+        // ============================================================
+        function render() {
+          container.innerHTML = '';
+          if (state.screen === 'intro') {
+            renderIntro();
+          } else if (state.screen === 'finale') {
+            renderFinale();
+          } else {
+            var renderers = {
+              1: renderStage1,
+              2: renderStage2,
+              3: renderStage3,
+              4: renderStage4,
+              5: renderStage5,
+              6: renderStage6,
+              7: renderStage7,
+              8: renderStage8,
+              9: renderStage9,
+              10: renderStage10,
+              11: renderStage11,
+              12: renderStage12
+            };
+            var fn = renderers[state.stage] || renderStage1;
+            fn();
+          }
+        }
+
+        // --- INTRO SCREEN ---
+        function renderIntro() {
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div class="intro-hero">' +
+              '<div class="cartouche-emblem" aria-hidden="true">' +
+                '<svg viewBox="0 0 140 140" width="128" height="128">' +
+                  '<circle cx="70" cy="70" r="62" fill="#FAF4E6" stroke="#C5A059" stroke-width="3" />' +
+                  '<circle cx="70" cy="70" r="54" fill="none" stroke="#1B365D" stroke-width="1.5" stroke-dasharray="4 4" />' +
+                  '<!-- Winged Scarab & Crown -->' +
+                  '<path d="M18 72 Q42 52 58 68 Q44 82 18 72 Z" fill="#C5A059" stroke="#1B365D" stroke-width="1.8" />' +
+                  '<path d="M122 72 Q98 52 82 68 Q96 82 122 72 Z" fill="#C5A059" stroke="#1B365D" stroke-width="1.8" />' +
+                  '<ellipse cx="70" cy="72" rx="14" ry="18" fill="#1B365D" stroke="#C5A059" stroke-width="2.2" />' +
+                  '<path d="M70 54 V90 M60 66 Q70 70 80 66" stroke="#C5A059" stroke-width="1.8" fill="none" />' +
+                  '<path d="M56 42 L62 30 L70 38 L78 30 L84 42 Z" fill="#C5A059" stroke="#1B365D" stroke-width="1.8" />' +
+                  '<circle cx="70" cy="24" r="5" fill="#C5A059" stroke="#1B365D" stroke-width="1.5" />' +
+                '</svg>' +
+              '</div>' +
+              '<h1 class="display-title">اكتشاف أثري نادر: بردية الملكة شيماء 👑📜</h1>' +
+              '<div class="papyrus-divider" aria-hidden="true">' +
+                '<svg viewBox="0 0 240 20" width="220" height="18">' +
+                  '<line x1="10" y1="10" x2="95" y2="10" stroke="#C5A059" stroke-width="1.6" />' +
+                  '<polygon points="120,2 128,10 120,18 112,10" fill="#1B365D" stroke="#C5A059" stroke-width="1.4" />' +
+                  '<line x1="145" y1="10" x2="230" y2="10" stroke="#C5A059" stroke-width="1.6" />' +
+                '</svg>' +
+              '</div>' +
+              '<p class="subtitle-copy">مغامرة موبايل من 12 بوابة.. فيها ذكريات، ألغاز تاريخية، وشوية كسوف لطيف.</p>' +
+            '</div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="start-btn" data-start="true">ابدئي التنقيب</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var startBtn = document.getElementById('start-btn');
+          var startAction = function () {
+            AudioEngine.success();
+            startBtn.blur();
+            setScreen('playing', 1);
+          };
+          startBtn.addEventListener('click', startAction);
+
+          var keyHandler = function (e) {
+            if (state.screen === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              startAction();
+            }
+          };
+          window.addEventListener('keydown', keyHandler);
+          state.activeCleanup = function () {
+            window.removeEventListener('keydown', keyHandler);
+          };
+        }
+
+        // --- STAGE 1: CANOPIC JAR COLLECTION ---
+        function renderStage1() {
+          var collected = [];
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الأولى · ترياق السعادة</p>' +
+              '<h2 class="stage-prompt">اختاري مكونات \'ترياق تعديل المزاج\' للملكة عشان تنزل جوه الإناء الذهبي:</h2>' +
+            '</div>' +
+            '<div class="jar-stage-box">' +
+              '<svg class="jar-svg" id="canopic-jar" viewBox="0 0 120 140" aria-hidden="true">' +
+                '<!-- Canopic Jar Body -->' +
+                '<path d="M36 44 L84 44 L76 122 C75 128 68 132 60 132 C52 132 45 128 44 122 Z" fill="#C5A059" stroke="#1B365D" stroke-width="2.6" />' +
+                '<path d="M40 62 L80 62 M42 72 L78 72" stroke="#1B365D" stroke-width="2" />' +
+                '<circle cx="60" cy="96" r="14" fill="#FAF4E6" stroke="#1B365D" stroke-width="2" />' +
+                '<text x="60" y="102" text-anchor="middle" font-size="14" fill="#1B365D">☥</text>' +
+                '<!-- Jar Lid -->' +
+                '<path d="M32 44 C32 32 44 26 60 26 C76 26 88 32 88 44 Z" fill="#1B365D" stroke="#C5A059" stroke-width="2.2" />' +
+                '<circle cx="60" cy="20" r="8" fill="#C5A059" stroke="#1B365D" stroke-width="2" />' +
+              '</svg>' +
+              '<div class="jar-count" id="jar-count">المكونات داخل الإناء: 0 / 3</div>' +
+            '</div>' +
+            '<div class="options-grid-2" id="stage1-options"></div>' +
+            '<div class="feedback-banner" id="stage1-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage1-next" style="display:none;">البوابة التالية</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var optionsWrap = document.getElementById('stage1-options');
+          var jarSvg = document.getElementById('canopic-jar');
+          var jarCount = document.getElementById('jar-count');
+          var feedback = document.getElementById('stage1-feedback');
+          var nextBtn = document.getElementById('stage1-next');
+
+          STAGE1_ITEMS.forEach(function (item) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.textContent = item.label;
+            btn.addEventListener('click', function () {
+              var res = evalStage1Pick(item.id, collected);
+              if (!res.ok) {
+                AudioEngine.error();
+                btn.classList.add('is-wrong');
+                jarSvg.classList.remove('shake');
+                void jarSvg.offsetWidth;
+                jarSvg.classList.add('shake');
+                showFeedback(feedback, res.message, 'warn');
+                setTimeout(function () {
+                  btn.classList.remove('is-wrong');
+                }, 600);
+                return;
+              }
+              if (res.alreadyCollected) return;
+              collected = res.collectedIds;
+              btn.classList.add('is-collected');
+              btn.disabled = true;
+              jarCount.textContent = 'المكونات داخل الإناء: ' + collected.length + ' / 3';
+              jarSvg.classList.remove('bump');
+              void jarSvg.offsetWidth;
+              jarSvg.classList.add('bump');
+
+              if (res.completed) {
+                AudioEngine.success();
+                showFeedback(feedback, res.message, 'success');
+                nextBtn.style.display = 'inline-flex';
+              } else {
+                AudioEngine.collect();
+                showFeedback(feedback, res.message, 'info');
+              }
+            });
+            optionsWrap.appendChild(btn);
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+        }
+
+        // --- STAGE 2: FINGER SCRATCH-OFF CANVAS ---
+        function renderStage2() {
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الثانية · كشف النقش</p>' +
+              '<h2 class="stage-prompt">امسحي تراب 2000 سنة بصباعك عشان تظهري النقش المخفي:</h2>' +
+            '</div>' +
+            '<div class="scratch-container" id="scratch-box">' +
+              '<div class="scratch-secret">' +
+                '<p class="scratch-secret-text">علم الآثار فن قراءة الزمن.. ووجودك فن تجميل اليوم ✨</p>' +
+              '</div>' +
+              '<canvas class="scratch-canvas" id="scratch-canvas" data-testid="scratch-canvas"></canvas>' +
+            '</div>' +
+            '<div class="scratch-meter">' +
+              '<span>نسبة المسح</span>' +
+              '<span id="scratch-pct">0%</span>' +
+            '</div>' +
+            '<div class="feedback-banner" id="stage2-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage2-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var box = document.getElementById('scratch-box');
+          var canvas = document.getElementById('scratch-canvas');
+          var pctLabel = document.getElementById('scratch-pct');
+          var feedback = document.getElementById('stage2-feedback');
+          var nextBtn = document.getElementById('stage2-next');
+
+          var width = box.clientWidth || 350;
+          var height = box.clientHeight || 210;
+          canvas.width = width;
+          canvas.height = height;
+          var ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+          // Paint ancient sand layer
+          var grad = ctx.createLinearGradient(0, 0, width, height);
+          grad.addColorStop(0, '#D7BE8F');
+          grad.addColorStop(0.5, '#C5A059');
+          grad.addColorStop(1, '#B89149');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+
+          // Procedural sand grains
+          for (var i = 0; i < 360; i++) {
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(44, 36, 27, 0.14)' : 'rgba(255, 250, 235, 0.28)';
+            ctx.beginPath();
+            ctx.arc((i * 73) % width, (i * 47) % height, (i % 3) + 1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Helpful prompt on sand layer
+          ctx.fillStyle = '#1B365D';
+          ctx.font = '700 18px Cairo, Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('امسحي التراب هنا بصباعك 👆', width / 2, height / 2);
+
+          var isDrawing = false;
+          var lastPoint = null;
+          var unlocked = false;
+          var checkTick = 0;
+
+          function getPoint(e) {
+            var rect = canvas.getBoundingClientRect();
+            return {
+              x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+              y: ((e.clientY - rect.top) / rect.height) * canvas.height
+            };
+          }
+
+          function scratchTo(pt) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 42;
+            ctx.beginPath();
+            if (lastPoint) {
+              ctx.moveTo(lastPoint.x, lastPoint.y);
+            } else {
+              ctx.moveTo(pt.x - 0.1, pt.y - 0.1);
+            }
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+            ctx.restore();
+            lastPoint = pt;
+          }
+
+          function evaluateScratch() {
+            if (unlocked) return;
+            var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            var ratio = computeScratchRatio(img.data, canvas.width * canvas.height, 8);
+            var pct = Math.min(100, Math.round(ratio * 100));
+            pctLabel.textContent = pct + '%';
+            if (ratio >= 0.55) {
+              unlocked = true;
+              canvas.classList.add('revealed');
+              pctLabel.textContent = '100%';
+              AudioEngine.success();
+              showFeedback(feedback, 'تم كشف النقش الفرعوني بنجاح! ✨', 'success');
+              nextBtn.style.display = 'inline-flex';
+            }
+          }
+
+          canvas.addEventListener('pointerdown', function (e) {
+            if (unlocked) return;
+            e.preventDefault();
+            isDrawing = true;
+            if (canvas.setPointerCapture) {
+              try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            lastPoint = getPoint(e);
+            scratchTo(lastPoint);
+            AudioEngine.tap();
+          });
+
+          canvas.addEventListener('pointermove', function (e) {
+            if (!isDrawing || unlocked) return;
+            scratchTo(getPoint(e));
+            checkTick++;
+            if (checkTick % 4 === 0) {
+              evaluateScratch();
+            }
+          });
+
+          var endDraw = function () {
+            if (isDrawing) {
+              isDrawing = false;
+              lastPoint = null;
+              evaluateScratch();
+            }
+          };
+
+          canvas.addEventListener('pointerup', endDraw);
+          canvas.addEventListener('pointercancel', endDraw);
+
+          nextBtn.addEventListener('click', nextStage);
+        }
+
+        // --- STAGE 3: BOUNDED DODGING BUTTON ---
+        function renderStage3() {
+          var dodgeCount = 0;
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الثالثة · لحظة صراحة</p>' +
+              '<h2 class="stage-prompt">سؤال صريح سريع: إنتي دلوقتي...</h2>' +
+            '</div>' +
+            '<div class="dodge-arena" id="dodge-arena">' +
+              '<button type="button" class="dodge-safe-btn" id="shy-btn">اتكسفت خلاص 🥲</button>' +
+              '<button type="button" class="dodge-run-btn" id="not-shy-btn">مش متكسفة خالص 😌</button>' +
+            '</div>' +
+            '<div class="feedback-banner" id="stage3-feedback" role="status"></div>' +
+            '<div class="thumb-footer"></div>';
+          container.appendChild(card);
+
+          var arena = document.getElementById('dodge-arena');
+          var shyBtn = document.getElementById('shy-btn');
+          var runBtn = document.getElementById('not-shy-btn');
+          var feedback = document.getElementById('stage3-feedback');
+
+          function dodgeNow(e) {
+            if (e) e.preventDefault();
+            AudioEngine.tap();
+            var boxRect = arena.getBoundingClientRect();
+            var safeRectRaw = shyBtn.getBoundingClientRect();
+            var runRectRaw = runBtn.getBoundingClientRect();
+
+            var safeRect = {
+              x: safeRectRaw.left - boxRect.left,
+              y: safeRectRaw.top - boxRect.top,
+              w: safeRectRaw.width,
+              h: safeRectRaw.height
+            };
+            var currentPos = {
+              x: runRectRaw.left - boxRect.left,
+              y: runRectRaw.top - boxRect.top
+            };
+
+            var nextPos = computeSafeDodgePos(
+              boxRect.width,
+              boxRect.height,
+              runRectRaw.width,
+              runRectRaw.height,
+              safeRect,
+              currentPos
+            );
+
+            runBtn.style.left = nextPos.x + 'px';
+            runBtn.style.top = nextPos.y + 'px';
+
+            dodgeCount++;
+            var msg = dodgeCount % 2 === 1 ? 'حاولي تاني بالإيدين الصغيرين 🤭' : 'مش هتعرفي!';
+            showFeedback(feedback, msg, 'info');
+          }
+
+          runBtn.addEventListener('pointerdown', dodgeNow);
+          runBtn.addEventListener('mouseenter', dodgeNow);
+          runBtn.addEventListener('click', dodgeNow);
+
+          shyBtn.addEventListener('click', function () {
+            AudioEngine.success();
+            setScreen('playing', 4);
+          });
+        }
+
+        // --- STAGE 4: TEMPLE GATE TIMING BAR ---
+        function renderStage4() {
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الرابعة · توقيت البوابة</p>' +
+              '<h2 class="stage-prompt">اضغطي \'أوقف الآن\' لما المؤشر يوصل للمنطقة الذهبية عشان تفتحي البوابة:</h2>' +
+            '</div>' +
+            '<div class="timing-box">' +
+              '<svg viewBox="0 0 120 72" width="110" height="66" aria-hidden="true">' +
+                '<path d="M15 66 V22 L60 6 L105 22 V66 Z" fill="#F4EBD9" stroke="#1B365D" stroke-width="2.5" />' +
+                '<rect x="44" y="30" width="32" height="36" rx="4" fill="#1B365D" stroke="#C5A059" stroke-width="2" />' +
+                '<circle cx="60" cy="48" r="6" fill="#C5A059" />' +
+              '</svg>' +
+              '<div class="timing-track" aria-hidden="true">' +
+                '<div class="timing-zone"></div>' +
+                '<div class="timing-needle" id="timing-needle"></div>' +
+              '</div>' +
+              '<button type="button" class="btn-primary" id="stop-timing-btn">أوقف الآن</button>' +
+            '</div>' +
+            '<div class="feedback-banner" id="stage4-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage4-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var needle = document.getElementById('timing-needle');
+          var stopBtn = document.getElementById('stop-timing-btn');
+          var feedback = document.getElementById('stage4-feedback');
+          var nextBtn = document.getElementById('stage4-next');
+
+          var running = true;
+          var solved = false;
+          var pos = 50;
+          var dir = 1;
+          var lastTs = 0;
+          var rafId = null;
+          var resumeTimer = null;
+
+          function tick(ts) {
+            if (!lastTs) lastTs = ts;
+            var dt = Math.min((ts - lastTs) / 1000, 0.05);
+            lastTs = ts;
+
+            if (running && !solved) {
+              pos += dir * 52 * dt;
+              if (pos >= 97) {
+                pos = 97;
+                dir = -1;
+              } else if (pos <= 3) {
+                pos = 3;
+                dir = 1;
+              }
+              needle.style.left = pos.toFixed(2) + '%';
+            }
+            if (!solved) {
+              rafId = requestAnimationFrame(tick);
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+
+          stopBtn.addEventListener('click', function () {
+            if (solved) return;
+            if (!running) {
+              clearTimeout(resumeTimer);
+              running = true;
+              lastTs = 0;
+              clearFeedback(feedback);
+              stopBtn.textContent = 'أوقف الآن';
+              return;
+            }
+
+            running = false;
+            var res = evalTimingStop(pos, 35, 65);
+            if (res.hit) {
+              solved = true;
+              AudioEngine.success();
+              stopBtn.disabled = true;
+              stopBtn.textContent = 'البوابة مفتوحة ✓';
+              showFeedback(feedback, res.message, 'success');
+              nextBtn.style.display = 'inline-flex';
+            } else {
+              AudioEngine.error();
+              showFeedback(feedback, res.message, 'warn');
+              stopBtn.textContent = 'جربي تاني';
+              resumeTimer = setTimeout(function () {
+                if (!solved) {
+                  running = true;
+                  lastTs = 0;
+                  stopBtn.textContent = 'أوقف الآن';
+                }
+              }, 1100);
+            }
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+
+          state.activeCleanup = function () {
+            if (rafId) cancelAnimationFrame(rafId);
+            clearTimeout(resumeTimer);
+          };
+        }
+
+        // --- STAGE 5: MEMORY CARD GRID (2x3) ---
+        function renderStage5() {
+          var cardsData = shuffleArray(
+            MEMORY_PAIRS.map(function (item, idx) {
+              return { uid: idx, pairId: item.pairId, text: item.text, matched: false };
+            })
+          );
+          var flipped = [];
+          var locked = false;
+          var matchedCount = 0;
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الخامسة · ذاكرة المعبد</p>' +
+              '<h2 class="stage-prompt">طابقي كل بطاقة بالمعنى المكمل ليها في عالم البرديات (3 أزواج):</h2>' +
+            '</div>' +
+            '<div class="memory-grid" id="memory-grid"></div>' +
+            '<div class="feedback-banner" id="stage5-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage5-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var grid = document.getElementById('memory-grid');
+          var feedback = document.getElementById('stage5-feedback');
+          var nextBtn = document.getElementById('stage5-next');
+          var btnMap = {};
+          var flipTimer = null;
+
+          cardsData.forEach(function (cData) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'memory-card';
+            btn.setAttribute('aria-label', 'بطاقة مغلقة');
+            btn.textContent = '𓂀';
+            btnMap[cData.uid] = btn;
+
+            btn.addEventListener('click', function () {
+              if (locked || cData.matched) return;
+              if (flipped.length === 1 && flipped[0].uid === cData.uid) return;
+
+              AudioEngine.tap();
+              btn.classList.add('is-flipped');
+              btn.textContent = cData.text;
+              btn.setAttribute('aria-label', cData.text);
+              flipped.push(cData);
+
+              if (flipped.length === 2) {
+                var a = flipped[0];
+                var b = flipped[1];
+                if (checkMemoryPair(a, b)) {
+                  a.matched = true;
+                  b.matched = true;
+                  btnMap[a.uid].classList.add('is-matched');
+                  btnMap[b.uid].classList.add('is-matched');
+                  btnMap[a.uid].disabled = true;
+                  btnMap[b.uid].disabled = true;
+                  flipped = [];
+                  matchedCount++;
+                  if (matchedCount === 3) {
+                    AudioEngine.success();
+                    showFeedback(feedback, 'ذاكرة حديدية! تم تطابق كل البطاقات ✨', 'success');
+                    nextBtn.style.display = 'inline-flex';
+                  } else {
+                    AudioEngine.collect();
+                    showFeedback(feedback, 'تطابق ممتاز! (' + matchedCount + ' / 3)', 'info');
+                  }
+                } else {
+                  locked = true;
+                  AudioEngine.error();
+                  flipTimer = setTimeout(function () {
+                    btnMap[a.uid].classList.remove('is-flipped');
+                    btnMap[b.uid].classList.remove('is-flipped');
+                    btnMap[a.uid].textContent = '𓂀';
+                    btnMap[b.uid].textContent = '𓂀';
+                    btnMap[a.uid].setAttribute('aria-label', 'بطاقة مغلقة');
+                    btnMap[b.uid].setAttribute('aria-label', 'بطاقة مغلقة');
+                    flipped = [];
+                    locked = false;
+                  }, 680);
+                }
+              }
+            });
+
+            grid.appendChild(btn);
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+
+          state.activeCleanup = function () {
+            clearTimeout(flipTimer);
+          };
+        }
+
+        // --- STAGE 6: WORD SCRAMBLE TAP ("اتلم") ---
+        function renderStage6() {
+          var letters = [
+            { id: 0, ch: 'م' },
+            { id: 1, ch: 'ت' },
+            { id: 2, ch: 'ل' },
+            { id: 3, ch: 'ا' }
+          ];
+          var chosen = [];
+          var solved = false;
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة السادسة · كلمة السر</p>' +
+              '<h2 class="stage-prompt">رتبي الحروف بلمسة عشان تفكي قفل البردية (تلميح: أكتر كلمة بتتقالك لما تهزري أو تتكسفي):</h2>' +
+            '</div>' +
+            '<div class="word-slots" id="word-slots"></div>' +
+            '<div class="letter-bank" id="letter-bank"></div>' +
+            '<button type="button" class="btn-secondary" id="scramble-reset">إعادة ترتيب ↺</button>' +
+            '<div class="feedback-banner" id="stage6-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage6-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var slotsWrap = document.getElementById('word-slots');
+          var bankWrap = document.getElementById('letter-bank');
+          var resetBtn = document.getElementById('scramble-reset');
+          var feedback = document.getElementById('stage6-feedback');
+          var nextBtn = document.getElementById('stage6-next');
+          var retryTimer = null;
+
+          function syncView() {
+            slotsWrap.innerHTML = '';
+            for (var i = 0; i < 4; i++) {
+              var slot = document.createElement('div');
+              slot.className = 'letter-slot' + (chosen[i] ? ' filled' : '');
+              slot.textContent = chosen[i] ? chosen[i].ch : '';
+              slotsWrap.appendChild(slot);
+            }
+            var tiles = bankWrap.querySelectorAll('.letter-tile');
+            tiles.forEach(function (tile) {
+              var id = Number(tile.dataset.id);
+              var isUsed = chosen.some(function (c) { return c.id === id; });
+              tile.disabled = solved || isUsed;
+            });
+          }
+
+          letters.forEach(function (item) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'letter-tile';
+            btn.dataset.id = String(item.id);
+            btn.textContent = item.ch;
+            btn.addEventListener('click', function () {
+              if (solved || chosen.length >= 4) return;
+              AudioEngine.tap();
+              chosen.push(item);
+              syncView();
+
+              if (chosen.length === 4) {
+                var res = evalWordScramble(chosen.map(function (c) { return c.ch; }));
+                if (res.valid) {
+                  solved = true;
+                  AudioEngine.success();
+                  resetBtn.disabled = true;
+                  showFeedback(feedback, 'أيوة هي دي.. اتلم! 😂🔓', 'success');
+                  nextBtn.style.display = 'inline-flex';
+                  syncView();
+                } else {
+                  AudioEngine.error();
+                  showFeedback(feedback, 'الترتيب ده مش مظبوط.. جربي تاني!', 'warn');
+                  retryTimer = setTimeout(function () {
+                    chosen = [];
+                    syncView();
+                  }, 650);
+                }
+              }
+            });
+            bankWrap.appendChild(btn);
+          });
+
+          resetBtn.addEventListener('click', function () {
+            if (solved) return;
+            AudioEngine.tap();
+            chosen = [];
+            clearFeedback(feedback);
+            syncView();
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+          syncView();
+
+          state.activeCleanup = function () {
+            clearTimeout(retryTimer);
+          };
+        }
+
+        // --- STAGE 7: HIEROGLYPH CIPHER ---
+        function renderStage7() {
+          var selectedTokens = [];
+          var solved = false;
+
+          var symbolSvgs = {
+            heart:
+              '<svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">' +
+                '<path d="M20 33 C12 26 7 21 7 14 C7 9 11 6 15 6 C17.5 6 19.2 7.4 20 9.2 C20.8 7.4 22.5 6 25 6 C29 6 33 9 33 14 C33 21 28 26 20 33 Z" fill="#C5A059" stroke="#1B365D" stroke-width="2" />' +
+              '</svg>',
+            eye:
+              '<svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">' +
+                '<path d="M5 20 Q20 9 35 20 Q20 31 5 20 Z" fill="#FAF4E6" stroke="#1B365D" stroke-width="2.2" />' +
+                '<circle cx="20" cy="20" r="5" fill="#1B365D" />' +
+                '<path d="M20 26 L16 34 M27 24 L32 31" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round" />' +
+              '</svg>',
+            lotus:
+              '<svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">' +
+                '<path d="M20 7 C25 14 26 22 20 30 C14 22 15 14 20 7 Z" fill="#C5A059" stroke="#1B365D" stroke-width="2" />' +
+                '<path d="M9 15 C14 17 17 24 19 30 C12 28 8 22 9 15 Z" fill="#E6CE97" stroke="#1B365D" stroke-width="1.8" />' +
+                '<path d="M31 15 C26 17 23 24 21 30 C28 28 32 22 31 15 Z" fill="#E6CE97" stroke="#1B365D" stroke-width="1.8" />' +
+              '</svg>'
+          };
+
+          var wordOptions = shuffleArray(['القلب', 'بس اللي', 'بيتساب 💛', 'بيتنسى ❌']);
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة السابعة · شفرة الهيروغليفية</p>' +
+              '<h2 class="stage-prompt">فكي شفرة الـ 3 رموز واضغطي على الكلمات بالترتيب من اليمين لليسار:</h2>' +
+            '</div>' +
+            '<div class="cipher-cartouche" aria-label="الرموز الفرعونية الثلاثة بالترتيب">' +
+              '<div class="cipher-symbol-cell">' + symbolSvgs.heart + '<small>١</small></div>' +
+              '<div class="cipher-symbol-cell">' + symbolSvgs.eye + '<small>٢</small></div>' +
+              '<div class="cipher-symbol-cell">' + symbolSvgs.lotus + '<small>٣</small></div>' +
+            '</div>' +
+            '<div class="cipher-key-grid" aria-label="مفتاح الشفرة">' +
+              '<div class="cipher-key-item">' + symbolSvgs.lotus + '<span>بيتساب 💛</span></div>' +
+              '<div class="cipher-key-item">' + symbolSvgs.heart + '<span>القلب</span></div>' +
+              '<div class="cipher-key-item">' + symbolSvgs.eye + '<span>بس اللي</span></div>' +
+            '</div>' +
+            '<div class="cipher-sentence-bar" id="cipher-sentence">اضغطي على الكلمات لتكوين الجملة...</div>' +
+            '<div class="cipher-word-grid" id="cipher-words"></div>' +
+            '<div class="feedback-banner" id="stage7-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage7-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var sentenceBar = document.getElementById('cipher-sentence');
+          var wordsGrid = document.getElementById('cipher-words');
+          var feedback = document.getElementById('stage7-feedback');
+          var nextBtn = document.getElementById('stage7-next');
+
+          wordOptions.forEach(function (word) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.textContent = word;
+            btn.addEventListener('click', function () {
+              if (solved) return;
+              var res = evalCipherStep(selectedTokens, word);
+              if (!res.ok) {
+                AudioEngine.error();
+                btn.classList.add('is-wrong');
+                showFeedback(feedback, 'راجعي مفتاح الرموز من الأول (١ ثم ٢ ثم ٣)!', 'warn');
+                setTimeout(function () {
+                  btn.classList.remove('is-wrong');
+                }, 500);
+                return;
+              }
+              selectedTokens = res.nextSelected;
+              btn.classList.add('is-correct');
+              btn.disabled = true;
+              sentenceBar.textContent = selectedTokens.join(' ');
+
+              if (res.completed) {
+                solved = true;
+                AudioEngine.success();
+                showFeedback(feedback, 'صح جداً: القلب بس اللي بيتساب 💛', 'success');
+                nextBtn.style.display = 'inline-flex';
+              } else {
+                AudioEngine.collect();
+                clearFeedback(feedback);
+              }
+            });
+            wordsGrid.appendChild(btn);
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+        }
+
+        // --- STAGE 8: WITTY RIDDLE ---
+        function renderStage8() {
+          var solved = false;
+          var options = [
+            { text: 'سحر فرعوني قديم', correct: false },
+            { text: 'شطارة عبدالرحمن في حل المشاكل 🙂', correct: true },
+            { text: 'ضربة حظ', correct: false }
+          ];
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الثامنة · لغز المعبد</p>' +
+              '<h2 class="stage-prompt">لغز ذكاء: حاجة بتحصل في 6 دقايق بالظبط، بتفك أي عقدة، وبتخليكي تقولي ما شاء الله.. إيه هي؟</h2>' +
+            '</div>' +
+            '<div class="options-grid-2" id="stage8-options"></div>' +
+            '<div class="feedback-banner" id="stage8-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage8-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var wrap = document.getElementById('stage8-options');
+          var feedback = document.getElementById('stage8-feedback');
+          var nextBtn = document.getElementById('stage8-next');
+
+          options.forEach(function (opt) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.textContent = opt.text;
+            btn.addEventListener('click', function () {
+              if (solved) return;
+              if (opt.correct) {
+                solved = true;
+                AudioEngine.success();
+                btn.classList.add('is-correct');
+                showFeedback(feedback, 'ثقة في النفس مش غرور طبعاً 😌', 'success');
+                nextBtn.style.display = 'inline-flex';
+              } else {
+                AudioEngine.error();
+                btn.classList.add('is-wrong');
+                showFeedback(feedback, 'لأ فكري تاني.. ده أسرع من السحر الفرعوني!', 'warn');
+                setTimeout(function () {
+                  btn.classList.remove('is-wrong');
+                }, 600);
+              }
+            });
+            wrap.appendChild(btn);
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+        }
+
+        // --- STAGE 9: LIGHT THE TEMPLE TORCHES IN ORDER ---
+        function renderStage9() {
+          var litIds = [];
+          var solved = false;
+          // Arranged in scrambled 2x2 layout so order requires thought
+          var torches = [
+            { id: 'natron', label: 'ملح النطرون 🧂' },
+            { id: 'hook', label: 'الهوك 🪝' },
+            { id: 'linen', label: 'اللف بالكتان 🩹' },
+            { id: 'heart', label: 'حفظ القلب 💛' }
+          ];
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة التاسعة · مشاعل التحنيط</p>' +
+              '<h2 class="stage-prompt">نوري مشاعل المعبد بالترتيب الصح لخطوات التحنيط:</h2>' +
+            '</div>' +
+            '<div class="jar-count" id="torch-progress" style="text-align:center;">المشاعل المضاءة: 0 / 4</div>' +
+            '<div class="torches-grid" id="torches-grid"></div>' +
+            '<div class="feedback-banner" id="stage9-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage9-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var progressEl = document.getElementById('torch-progress');
+          var grid = document.getElementById('torches-grid');
+          var feedback = document.getElementById('stage9-feedback');
+          var nextBtn = document.getElementById('stage9-next');
+          var torchBtns = [];
+
+          torches.forEach(function (t) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'torch-btn';
+            btn.dataset.id = t.id;
+            btn.innerHTML =
+              '<svg class="torch-flame" viewBox="0 0 40 48" width="38" height="44" aria-hidden="true">' +
+                '<path d="M20 4 C27 13 30 20 20 28 C10 20 13 13 20 4 Z" fill="#E39B33" stroke="#9B7835" stroke-width="1.5" />' +
+                '<path d="M20 12 C23 17 24 21 20 26 C16 21 17 17 20 12 Z" fill="#FFF3B0" />' +
+                '<rect x="16" y="29" width="8" height="14" rx="2" fill="#1B365D" stroke="#C5A059" stroke-width="1.5" />' +
+              '</svg>' +
+              '<span>' + t.label + '</span>';
+
+            btn.addEventListener('click', function () {
+              if (solved) return;
+              var res = evalTorchStep(litIds, t.id);
+              if (!res.ok) {
+                AudioEngine.error();
+                litIds = [];
+                torchBtns.forEach(function (b) { b.classList.remove('is-lit'); });
+                progressEl.textContent = 'المشاعل المضاءة: 0 / 4';
+                showFeedback(feedback, 'الترتيب اتلخبط! ابدئي بالخطوة الأولى (الهوك 🪝)', 'warn');
+                return;
+              }
+              if (res.alreadyLit) return;
+              litIds = res.nextLit;
+              btn.classList.add('is-lit');
+              progressEl.textContent = 'المشاعل المضاءة: ' + litIds.length + ' / 4';
+
+              if (res.completed) {
+                solved = true;
+                AudioEngine.success();
+                showFeedback(feedback, 'المعبد نور! خطوات تحنيط ملكية 100% 🔥', 'success');
+                nextBtn.style.display = 'inline-flex';
+              } else {
+                AudioEngine.collect();
+                showFeedback(feedback, 'صح! كملي الخطوة اللي بعدها ✨', 'info');
+              }
+            });
+
+            torchBtns.push(btn);
+            grid.appendChild(btn);
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+        }
+
+        // --- STAGE 10: PRESS & HOLD AMULET ---
+        function renderStage10() {
+          var charge = 0; // 0..100
+          var holding = false;
+          var completed = false;
+          var rafId = null;
+          var lastTs = 0;
+
+          var circumference = 2 * Math.PI * 76; // r = 76
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة العاشرة · طاقة التميمة</p>' +
+              '<h2 class="stage-prompt">اضغطي وفضلي ضاغطة بصباعك على التميمة عشان تشحني طاقة إيجابية وتطردي الملل والصداع:</h2>' +
+            '</div>' +
+            '<div class="amulet-zone">' +
+              '<div class="amulet-ring-wrap">' +
+                '<svg class="amulet-progress-svg" viewBox="0 0 176 176" aria-hidden="true">' +
+                  '<circle cx="88" cy="88" r="76" fill="none" stroke="rgba(27,54,93,0.16)" stroke-width="10" />' +
+                  '<circle id="amulet-arc" cx="88" cy="88" r="76" fill="none" stroke="#C5A059" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + circumference.toFixed(2) + '" stroke-dashoffset="' + circumference.toFixed(2) + '" />' +
+                '</svg>' +
+                '<button type="button" class="amulet-hold-btn" id="amulet-hold-btn" aria-label="اضغطي مع الاستمرار لشحن التميمة">' +
+                  '<svg viewBox="0 0 40 48" width="38" height="44" aria-hidden="true">' +
+                    '<ellipse cx="20" cy="14" rx="7" ry="9" fill="none" stroke="#F4EBD9" stroke-width="3.2" />' +
+                    '<path d="M10 25 H30 M20 23 V44" stroke="#F4EBD9" stroke-width="3.2" stroke-linecap="round" />' +
+                  '</svg>' +
+                  '<span class="amulet-pct" id="amulet-pct">0%</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="subtitle-copy" id="amulet-hint">فضلي ضاغطة لحد 100%</div>' +
+            '</div>' +
+            '<div class="feedback-banner" id="stage10-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage10-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var arc = document.getElementById('amulet-arc');
+          var holdBtn = document.getElementById('amulet-hold-btn');
+          var pctText = document.getElementById('amulet-pct');
+          var hintEl = document.getElementById('amulet-hint');
+          var feedback = document.getElementById('stage10-feedback');
+          var nextBtn = document.getElementById('stage10-next');
+
+          holdBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+          function updateArc() {
+            var offset = circumference * (1 - charge / 100);
+            arc.style.strokeDashoffset = offset.toFixed(2);
+            pctText.textContent = Math.round(charge) + '%';
+          }
+
+          function step(ts) {
+            if (!lastTs) lastTs = ts;
+            var dt = Math.min((ts - lastTs) / 1000, 0.05);
+            lastTs = ts;
+
+            if (!completed) {
+              if (holding) {
+                charge = Math.min(100, charge + 48 * dt);
+                updateArc();
+                if (charge >= 100) {
+                  completed = true;
+                  holding = false;
+                  holdBtn.classList.remove('is-charging');
+                  holdBtn.classList.add('is-complete');
+                  hintEl.textContent = 'اكتمل الشحن الملكي ✨';
+                  AudioEngine.success();
+                  showFeedback(feedback, 'تم طرد الملل بنجاح.. ممنوع العياط أو الزعل في مملكتنا 🌸', 'success');
+                  nextBtn.style.display = 'inline-flex';
+                }
+              } else if (charge > 0) {
+                charge = Math.max(0, charge - 60 * dt);
+                updateArc();
+              }
+            }
+
+            if (!completed) {
+              rafId = requestAnimationFrame(step);
+            }
+          }
+          rafId = requestAnimationFrame(step);
+
+          function startHold(e) {
+            if (completed) return;
+            if (e && e.preventDefault) e.preventDefault();
+            holding = true;
+            holdBtn.classList.add('is-charging');
+            AudioEngine.tap();
+          }
+
+          function endHold() {
+            if (completed) return;
+            holding = false;
+            holdBtn.classList.remove('is-charging');
+          }
+
+          holdBtn.addEventListener('pointerdown', startHold);
+          holdBtn.addEventListener('pointerup', endHold);
+          holdBtn.addEventListener('pointercancel', endHold);
+          holdBtn.addEventListener('pointerleave', endHold);
+          holdBtn.addEventListener('keydown', function (e) {
+            if ((e.key === ' ' || e.key === 'Enter') && !holding) {
+              startHold(e);
+            }
+          });
+          holdBtn.addEventListener('keyup', function (e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+              endHold();
+            }
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+
+          state.activeCleanup = function () {
+            if (rafId) cancelAnimationFrame(rafId);
+          };
+        }
+
+        // --- STAGE 11: SCALE OF MA'AT ---
+        function renderStage11() {
+          var balanced = false;
+          var traits = ['الضحكة الحلوة', 'الروح الطيبة', 'الذكاء وخفة الدم'];
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الحادية عشرة · ميزان ماعت</p>' +
+              '<h2 class="stage-prompt">اختاري إيه اللي يوزن كفة الملكة قدام ريشة الحقيقة:</h2>' +
+            '</div>' +
+            '<div class="scale-stage-box">' +
+              '<svg viewBox="0 0 300 175" width="280" height="162" aria-hidden="true">' +
+                '<!-- Stand -->' +
+                '<rect x="145" y="45" width="10" height="106" rx="4" fill="#1B365D" />' +
+                '<path d="M105 156 H195 L186 146 H114 Z" fill="#C5A059" stroke="#1B365D" stroke-width="2" />' +
+                '<circle cx="150" cy="40" r="9" fill="#C5A059" stroke="#1B365D" stroke-width="2" />' +
+                '<!-- Tilting Beam -->' +
+                '<g class="scale-beam-group" id="maat-beam" style="transform: rotate(-12deg);">' +
+                  '<line x1="56" y1="58" x2="244" y2="58" stroke="#1B365D" stroke-width="5" stroke-linecap="round" />' +
+                  '<!-- Left Pan: Feather of Truth -->' +
+                  '<line x1="56" y1="58" x2="40" y2="108" stroke="#9B7835" stroke-width="1.6" />' +
+                  '<line x1="56" y1="58" x2="72" y2="108" stroke="#9B7835" stroke-width="1.6" />' +
+                  '<path d="M32 108 Q56 122 80 108 Z" fill="#C5A059" stroke="#1B365D" stroke-width="1.8" />' +
+                  '<text x="56" y="102" text-anchor="middle" font-size="22">🪶</text>' +
+                  '<!-- Right Pan: Queen Trait -->' +
+                  '<line x1="244" y1="58" x2="228" y2="108" stroke="#9B7835" stroke-width="1.6" />' +
+                  '<line x1="244" y1="58" x2="260" y2="108" stroke="#9B7835" stroke-width="1.6" />' +
+                  '<path d="M220 108 Q244 122 268 108 Z" fill="#C5A059" stroke="#1B365D" stroke-width="1.8" />' +
+                  '<text id="maat-queen-icon" x="244" y="102" text-anchor="middle" font-size="20">👑</text>' +
+                '</g>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="options-grid-2" id="stage11-options"></div>' +
+            '<div class="feedback-banner" id="stage11-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="stage11-next" style="display:none;">التالي</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var beam = document.getElementById('maat-beam');
+          var wrap = document.getElementById('stage11-options');
+          var feedback = document.getElementById('stage11-feedback');
+          var nextBtn = document.getElementById('stage11-next');
+
+          traits.forEach(function (trait) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.textContent = trait;
+            btn.addEventListener('click', function () {
+              if (balanced) return;
+              balanced = true;
+              btn.classList.add('is-correct');
+              beam.style.transform = 'rotate(0deg)';
+              AudioEngine.success();
+              showFeedback(feedback, 'الميزان اتعدل فوراً.. لأن كلهم فيكي أصلاً!', 'success');
+              nextBtn.style.display = 'inline-flex';
+            });
+            wrap.appendChild(btn);
+          });
+
+          nextBtn.addEventListener('click', nextStage);
+        }
+
+        // --- STAGE 12: FINAL SEAL ---
+        function renderStage12() {
+          var switched = false;
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div>' +
+              '<p class="stage-kicker">البوابة الثانية عشرة · الختم الملكي</p>' +
+              '<h2 class="stage-prompt">وصلتي لآخر بوابة.. جاهزة تفتحي بردية الملكة؟</h2>' +
+            '</div>' +
+            '<div class="seal-emblem-box">' +
+              '<svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">' +
+                '<circle cx="60" cy="60" r="52" fill="#C5A059" stroke="#1B365D" stroke-width="3" />' +
+                '<circle cx="60" cy="60" r="42" fill="#FAF4E6" stroke="#1B365D" stroke-width="2" />' +
+                '<path d="M40 72 L45 48 L60 58 L75 48 L80 72 Z" fill="#C5A059" stroke="#1B365D" stroke-width="2" />' +
+                '<circle cx="60" cy="39" r="5" fill="#1B365D" />' +
+              '</svg>' +
+            '</div>' +
+            '<div class="feedback-banner" id="stage12-feedback" role="status"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="seal-yes-btn">أيوة جاهزة 👑</button>' +
+              '<button type="button" class="btn-secondary" id="seal-think-btn">هفكر 🤔</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var yesBtn = document.getElementById('seal-yes-btn');
+          var thinkBtn = document.getElementById('seal-think-btn');
+          var feedback = document.getElementById('stage12-feedback');
+
+          function openFinale() {
+            AudioEngine.finale();
+            setScreen('finale');
+          }
+
+          yesBtn.addEventListener('click', openFinale);
+
+          thinkBtn.addEventListener('click', function () {
+            if (!switched) {
+              switched = true;
+              AudioEngine.tap();
+              thinkBtn.textContent = 'أيوة جاهزة 👑';
+              thinkBtn.className = 'btn-primary';
+              showFeedback(feedback, 'مفيش وقت للتفكير.. البردية مستنياكي! 😉', 'info');
+            } else {
+              openFinale();
+            }
+          });
+        }
+
+        // --- GRAND FINALE SCREEN ---
+        function renderFinale() {
+          var amulets = [
+            {
+              title: 'تميمة الإبداع 🏛️',
+              body: 'شغفك بالتاريخ والآثار وتعبك في كل تفصيلة بتعمليها حاجة تخلي الواحد فخور بيكي بجد.. استمري يا مبدعة.'
+            },
+            {
+              title: 'تميمة المزاج الرايق ☕',
+              body: 'لما الدنيا تضغطك أو تحسي بملل أو صداع، افتكري إنك أقوى وألطف من أي حاجة تضايقك.. وضحكتك بتفرق.'
+            },
+            {
+              title: 'تميمة الكسوف 🌸',
+              body: 'شكراً إن وجودك بيخلي اليوم أهدى وألطف بكتير.. وبس كفاية كلام حلو لحد هنا عشان متتكسفيش وتقوليلي اتلم للمرة المليون 🙂👑'
+            }
+          ];
+
+          var card = document.createElement('section');
+          card.className = 'screen-card';
+          card.innerHTML =
+            '<div style="text-align:center;">' +
+              '<p class="stage-kicker">تم فتح جميع البوابات الـ 12</p>' +
+              '<h1 class="display-title">بردية الملكة شيماء 👑📜</h1>' +
+              '<p class="subtitle-copy">اضغطي على كل تميمة عشان تفتحي رسالتها</p>' +
+            '</div>' +
+            '<div class="finale-scroll" id="finale-amulets"></div>' +
+            '<div class="thumb-footer">' +
+              '<button type="button" class="btn-primary" id="replay-btn">إعادة المغامرة</button>' +
+            '</div>';
+          container.appendChild(card);
+
+          var wrap = document.getElementById('finale-amulets');
+          amulets.forEach(function (amulet) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'amulet-card-btn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.innerHTML =
+              '<div class="amulet-card-header">' +
+                '<span>' + amulet.title + '</span>' +
+                '<span class="amulet-card-hint">اضغطي للفتح ✦</span>' +
+              '</div>' +
+              '<div class="amulet-card-body">' + amulet.body + '</div>';
+
+            btn.addEventListener('click', function () {
+              var expanded = btn.getAttribute('aria-expanded') === 'true';
+              var nextExpanded = !expanded;
+              btn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+              var hint = btn.querySelector('.amulet-card-hint');
+              hint.textContent = nextExpanded ? 'مفتوحة ✦' : 'اضغطي للفتح ✦';
+              if (nextExpanded) {
+                AudioEngine.collect();
+              } else {
+                AudioEngine.tap();
+              }
+            });
+
+            wrap.appendChild(btn);
+          });
+
+          document.getElementById('replay-btn').addEventListener('click', function () {
+            AudioEngine.tap();
+            setScreen('intro', 0);
+          });
+        }
+
+        // ============================================================
+        // 5. BOOTSTRAP
+        // ============================================================
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('autostart') === '1') {
+          var requestedStage = parseInt(params.get('stage') || '1', 10);
+          var safeStage = isNaN(requestedStage) ? 1 : Math.min(12, Math.max(1, requestedStage));
+          setScreen('playing', safeStage);
+        } else {
+          setScreen('intro', 0);
+        }
+      })(typeof window !== 'undefined' ? window : globalThis);
+    </script>
+  </body>
+</html>

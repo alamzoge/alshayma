@@ -1,0 +1,6 @@
+{
+  "name": "بردية الملكة - رحلة في معبد الأسرار",
+  "description": "مغامرة موبايل تفاعلية من 12 بوابة بأسلوب البرديات المصرية القديمة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
